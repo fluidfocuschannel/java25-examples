@@ -1,0 +1,10 @@
+/workspaces/java25-examples/src/main/java/com/example/java25/Main.java
+/workspaces/java25-examples/src/main/java/com/example/java25/basics/CompactSourceDemo.java
+/workspaces/java25-examples/src/main/java/com/example/java25/concurrency/ScopedValuesDemo.java
+/workspaces/java25-examples/src/main/java/com/example/java25/concurrency/StructuredConcurrencyDemo.java
+/workspaces/java25-examples/src/main/java/com/example/java25/constructors/FlexibleConstructorDemo.java
+/workspaces/java25-examples/src/main/java/com/example/java25/modules/ModuleImportDemo.java
+/workspaces/java25-examples/src/main/java/com/example/java25/patterns/PrimitivePatternDemo.java
+/workspaces/java25-examples/src/main/java/com/example/java25/performance/PerformanceDemo.java
+/workspaces/java25-examples/src/main/java/com/example/java25/security/KeyDerivationDemo.java
+/workspaces/java25-examples/src/main/java/com/example/java25/stablevalues/StableValuesDemo.java

@@ -27,10 +27,15 @@ cd java25-examples
 # Build the project
 mvn clean compile
 
-# Run all examples
-mvn exec:java
+# Run all examples - Choose one of:
 
-# Or run with Java directly
+# Option 1: Using the provided run script (RECOMMENDED)
+./run.sh
+
+# Option 2: Using Maven exec plugin (requires --enable-preview)
+mvn compile exec:exec
+
+# Option 3: Using Java directly
 java --enable-preview -cp target/classes com.example.java25.Main
 ```
 
@@ -103,12 +108,17 @@ java25-examples/
 ### Run All Examples
 
 ```bash
-# Using Maven
-mvn compile exec:java
+# Using the run script (RECOMMENDED - simplest)
+./run.sh
+
+# Using Maven with exec:exec goal
+mvn compile exec:exec
 
 # Using Java directly
 java --enable-preview -cp target/classes com.example.java25.Main
 ```
+
+**Note**: `mvn exec:java` doesn't support passing JVM flags like `--enable-preview`, so use `mvn exec:exec` or the `./run.sh` script instead.
 
 ### Run Compact Source Files (No Build Required!)
 

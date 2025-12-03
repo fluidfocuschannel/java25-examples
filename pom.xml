@@ -62,10 +62,22 @@
                 <version>3.2.0</version>
                 <configuration>
                     <mainClass>com.example.java25.Main</mainClass>
+                    <executable>java</executable>
                     <arguments>
                         <argument>--enable-preview</argument>
+                        <argument>-cp</argument>
+                        <argument>${project.build.outputDirectory}</argument>
+                        <argument>com.example.java25.Main</argument>
                     </arguments>
                 </configuration>
+                <executions>
+                    <execution>
+                        <id>default-cli</id>
+                        <goals>
+                            <goal>exec</goal>
+                        </goals>
+                    </execution>
+                </executions>
             </plugin>
 
             <!-- Maven JAR Plugin -->
