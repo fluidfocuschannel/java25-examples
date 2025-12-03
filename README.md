@@ -103,6 +103,79 @@ java25-examples/
 | 508 | Vector API (10th Incubator) | SIMD operations |
 | 509 | JFR CPU-Time Profiling | Linux only |
 
+## 🔍 Features Explained
+
+This section gives a concise, practical description of each Java 25 feature showcased in the repository, why it matters, and a short example or usage note where helpful.
+
+- **JEP 506 — Scoped Values**
+    - What: A safer alternative to `ThreadLocal` for passing per-task context. Scoped values are immutable bindings that exist only for the lifetime of a scope and are propagated to child tasks.
+    - Why it matters: Cleaner context passing for concurrent code and virtual threads; reduces leaks and accidental sharing.
+    - Quick example: `ScopedValue.where(CURRENT_USER, user).run(() -> processRequest());`
+
+- **JEP 502 — Stable Values (preview)**
+    - What: Deferred, safely-published values that behave like `final` once initialized, but can be computed lazily.
+    - Why it matters: Low-overhead, thread-safe lazy initialization without synchronization boilerplate.
+    - Quick example: `logger.orElseSet(() -> Logger.create(MyClass.class));`
+
+- **JEP 505 — Structured Concurrency (preview)**
+    - What: Treats groups of related concurrent tasks as a single unit (a scope). It simplifies life-cycle management, cancellation, and error handling for related tasks.
+    - Why it matters: Makes concurrent code more readable and safer by ensuring child tasks are joined and cleaned up automatically.
+    - Quick example: `try (var scope = StructuredTaskScope.open()) { var f = scope.fork(() -> load()); scope.join(); f.resultNow(); }`
+
+- **JEP 507 — Primitive Types in Patterns (preview)**
+    - What: Extends pattern matching to work directly with primitive values (e.g., `int`, `double`) in switches and patterns.
+    - Why it matters: More concise pattern code without boxing overhead.
+    - Quick example: `case int i when i > 0 -> "positive";`
+
+- **JEP 511 — Module Import Declarations**
+    - What: Allows importing modules directly in source files (e.g., `import module java.base;`).
+    - Why it matters: Reduces repetitive imports when many classes from the same module are used and makes module-level dependencies explicit.
+
+- **JEP 512 — Compact Source Files & Instance Main Methods**
+    - What: Compact source files simplify small programs by removing class boilerplate and permitting instance `main()` in compact sources.
+    - Why it matters: Excellent for examples, learning, scripts and small utilities.
+    - Quick example: `void main() { IO.println("Hello!"); }`
+
+- **JEP 513 — Flexible Constructor Bodies**
+    - What: Allows executing statements before calling `super()`/`this()` in constructors, enabling early validation or computation.
+    - Why it matters: Safer constructors and more natural validation patterns.
+
+- **JEP 514 — AOT Command-Line Ergonomics**
+    - What: Simplifies AOT cache creation and usage with clearer, shorter JVM flags (e.g., `-XX:AOTCacheOutput=app.aot`).
+    - Why it matters: Makes AOT workflows easier for faster startup and improved production performance.
+
+- **JEP 515 — AOT Method Profiling**
+    - What: Collects fine-grained method profiles during training runs to improve the quality of generated or AOT code.
+    - Why it matters: Better warm-up and startup performance when using AOT.
+
+- **JEP 518 — JFR Cooperative Sampling**
+    - What: Improves Java Flight Recorder sampling by using cooperative sampling to reduce safepoint overhead.
+    - Why it matters: More accurate profiling with lower runtime overhead.
+
+- **JEP 519 — Compact Object Headers**
+    - What: Reduces object header size for many-objects workloads, lowering memory usage and improving locality.
+    - Why it matters: Better memory efficiency for object-heavy applications.
+
+- **JEP 520 — JFR Method Timing & Tracing**
+    - What: Adds method-level timing and tracing controls to JFR for more precise performance instrumentation.
+    - Why it matters: Easier hotspot analysis without heavy instrumentation.
+
+- **JEP 521 — Generational Shenandoah**
+    - What: Brings generational strategies to the Shenandoah GC for improved throughput and pause behavior.
+    - Why it matters: Better GC performance in large-heap, low-latency environments.
+
+- **JEP 510 — Key Derivation Function (KDF) API**
+    - What: Standard KDF API in the JDK to derive keys securely from passwords and other material.
+    - Why it matters: Secure, standard key derivation without third-party libraries or ad-hoc code.
+
+- **JEP 470 — PEM Encodings (preview/incubator area)**
+    - What: Support for PEM-encoded material in the JDK cryptography APIs.
+    - Why it matters: Simplifies loading keys/certificates commonly found in TLS and PKI setups.
+
+> Notes:
+- Items marked **(preview)** require running with `--enable-preview` (this project compiles preview code with the compiler configured accordingly).
+- To run examples that exercise preview APIs, use the `./run.sh` script, `mvn compile exec:exec`, or run Java directly with `--enable-preview`.
+
 ## 🏃 Running Examples
 
 ### Run All Examples
@@ -279,10 +352,36 @@ Key settings in `pom.xml`:
 
 ## 📚 Resources
 
-- [JDK 25 Release Notes](https://www.oracle.com/java/technologies/javase/25-relnote-issues.html)
-- [OpenJDK Project JDK 25](https://openjdk.org/projects/jdk/25/)
-- [Java SE 25 API Documentation](https://docs.oracle.com/en/java/javase/25/)
-- [JEP Index](https://openjdk.org/jeps/)
+## 📚 References
+
+Authoritative references used to verify feature names, status (final/preview/incubator), and details:
+
+- JEP Index: https://openjdk.org/jeps/
+- JDK 25 project page (OpenJDK): https://openjdk.org/projects/jdk/25/
+- Java SE 25 API (Oracle): https://docs.oracle.com/en/java/javase/25/
+- JDK 25 Release Notes (Oracle): https://www.oracle.com/java/technologies/javase/25-relnote-issues.html
+
+Direct JEP pages (reference links for the JEPs covered in this repo):
+
+- JEP 470 — PEM Encodings: https://openjdk.org/jeps/470
+- JEP 502 — Stable Values: https://openjdk.org/jeps/502
+- JEP 505 — Structured Concurrency: https://openjdk.org/jeps/505
+- JEP 506 — Scoped Values: https://openjdk.org/jeps/506
+- JEP 507 — Primitive Types in Patterns: https://openjdk.org/jeps/507
+- JEP 510 — Key Derivation Function (KDF) API: https://openjdk.org/jeps/510
+- JEP 511 — Module Import Declarations: https://openjdk.org/jeps/511
+- JEP 512 — Compact Source Files & Instance Main Methods: https://openjdk.org/jeps/512
+- JEP 513 — Flexible Constructor Bodies: https://openjdk.org/jeps/513
+- JEP 514 — AOT Command-Line Ergonomics: https://openjdk.org/jeps/514
+- JEP 515 — AOT Method Profiling: https://openjdk.org/jeps/515
+- JEP 518 — JFR Cooperative Sampling: https://openjdk.org/jeps/518
+- JEP 519 — Compact Object Headers: https://openjdk.org/jeps/519
+- JEP 520 — JFR Method Timing & Tracing: https://openjdk.org/jeps/520
+- JEP 521 — Generational Shenandoah: https://openjdk.org/jeps/521
+- JEP 508 — Vector API (Incubator): https://openjdk.org/jeps/508
+- JEP 509 — JFR CPU-Time Profiling (Incubator/Experimental): https://openjdk.org/jeps/509
+
+Use these links as the authoritative source for implementation details, preview flags, and examples. When a feature is marked **(preview)** in this README, that status is confirmed from the corresponding JEP page.
 
 ## 📄 License
 
